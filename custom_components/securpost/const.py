@@ -18,8 +18,6 @@ OAUTH2_CLIENT_ID: Final = "home-assistant"
 
 SCOPES: Final = [
     "openid",
-    "profile",
-    "email",
     "mailbox:read",
     "events:read",
     "offline_access",
