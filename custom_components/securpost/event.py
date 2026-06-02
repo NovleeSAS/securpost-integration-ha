@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from . import SecurpostConfigEntry
     from .coordinator import SecurpostDataCoordinator
 
-EVENT_TYPES = [state.value for state in DeviceState]
+EVENT_TYPES = [state.value.lower() for state in DeviceState]
 
 
 async def async_setup_entry(
@@ -54,10 +54,11 @@ class MailboxEventEntity(  # pyright: ignore[reportIncompatibleVariableOverride]
         if event is not None:
             content = event.device_content
             self._trigger_event(
-                event.device_state.value,
+                event.device_state.value.lower(),
                 {
                     "id": event.id,
                     "created_at": event.created_at.isoformat(),
+                    "device_state": event.device_state.value,
                     "trigger": event.trigger.value,
                     "device_content": content.value if content is not None else None,
                 },

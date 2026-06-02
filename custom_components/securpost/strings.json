@@ -36,9 +36,9 @@
         "state_attributes": {
           "event_type": {
             "state": {
-              "MAILBOX_CLOSED": "Mailbox closed",
-              "MAILBOX_OPEN": "Mailbox open",
-              "UNKNOWN": "Unknown"
+              "mailbox_closed": "Mailbox closed",
+              "mailbox_open": "Mailbox open",
+              "unknown": "Unknown"
             }
           }
         }

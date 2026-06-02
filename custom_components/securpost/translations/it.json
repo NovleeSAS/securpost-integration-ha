@@ -36,9 +36,9 @@
         "state_attributes": {
           "event_type": {
             "state": {
-              "MAILBOX_CLOSED": "Cassetta postale chiusa",
-              "MAILBOX_OPEN": "Cassetta postale aperta",
-              "UNKNOWN": "Sconosciuto"
+              "mailbox_closed": "Cassetta postale chiusa",
+              "mailbox_open": "Cassetta postale aperta",
+              "unknown": "Sconosciuto"
             }
           }
         }

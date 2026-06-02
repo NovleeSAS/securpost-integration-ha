@@ -36,9 +36,9 @@
         "state_attributes": {
           "event_type": {
             "state": {
-              "MAILBOX_CLOSED": "Boîte aux lettres fermée",
-              "MAILBOX_OPEN": "Boîte aux lettres ouverte",
-              "UNKNOWN": "Inconnu"
+              "mailbox_closed": "Boîte aux lettres fermée",
+              "mailbox_open": "Boîte aux lettres ouverte",
+              "unknown": "Inconnu"
             }
           }
         }
