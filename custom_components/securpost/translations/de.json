@@ -28,6 +28,15 @@
     "sensor": {
       "package_count": {
         "name": "Wartende Sendungen"
+      },
+      "mailbox_content": {
+        "name": "Briefkasteninhalt",
+        "state": {
+          "letter": "Brief",
+          "parcel": "Paket",
+          "empty": "Leer",
+          "unknown": "Unbekannt"
+        }
       }
     },
     "event": {

@@ -28,6 +28,15 @@
     "sensor": {
       "package_count": {
         "name": "Entregas em espera"
+      },
+      "mailbox_content": {
+        "name": "Conteúdo da caixa de correio",
+        "state": {
+          "letter": "Carta",
+          "parcel": "Encomenda",
+          "empty": "Vazio",
+          "unknown": "Desconhecido"
+        }
       }
     },
     "event": {

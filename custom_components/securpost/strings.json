@@ -28,6 +28,15 @@
     "sensor": {
       "package_count": {
         "name": "Packages awaiting"
+      },
+      "mailbox_content": {
+        "name": "Mailbox content",
+        "state": {
+          "letter": "Letter",
+          "parcel": "Parcel",
+          "empty": "Empty",
+          "unknown": "Unknown"
+        }
       }
     },
     "event": {

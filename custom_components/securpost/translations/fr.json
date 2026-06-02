@@ -28,6 +28,15 @@
     "sensor": {
       "package_count": {
         "name": "Réceptions en attente"
+      },
+      "mailbox_content": {
+        "name": "Contenu de la boîte aux lettres",
+        "state": {
+          "letter": "Courrier",
+          "parcel": "Colis",
+          "empty": "Vide",
+          "unknown": "Inconnu"
+        }
       }
     },
     "event": {

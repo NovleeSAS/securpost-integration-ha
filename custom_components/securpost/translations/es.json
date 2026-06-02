@@ -28,6 +28,15 @@
     "sensor": {
       "package_count": {
         "name": "Paquetes pendientes"
+      },
+      "mailbox_content": {
+        "name": "Contenido del buzón",
+        "state": {
+          "letter": "Carta",
+          "parcel": "Paquete",
+          "empty": "Vacío",
+          "unknown": "Desconocido"
+        }
       }
     },
     "event": {
