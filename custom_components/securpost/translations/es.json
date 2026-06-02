@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "pick_implementation": {
+        "title": "Elige el método de autenticación"
+      },
+      "reauth_confirm": {
+        "title": "Reconectar Securpost",
+        "description": "Su autorización de Securpost ha caducado. Inicie sesión de nuevo para volver a conectarse."
+      }
+    },
+    "abort": {
+      "already_configured": "La cuenta ya está configurada",
+      "reauth_successful": "Securpost reconectado correctamente",
+      "already_in_progress": "Ya hay un flujo de configuración en curso",
+      "missing_configuration": "Las credenciales de aplicación deben configurarse primero",
+      "oauth_error": "Datos de token inválidos",
+      "oauth_failed": "Error obteniendo el token de acceso",
+      "oauth_timeout": "Tiempo de espera al resolver el token OAuth",
+      "oauth_unauthorized": "Error de autorización OAuth al obtener el token",
+      "user_rejected_authorize": "La autorización fue rechazada"
+    },
+    "create_entry": {
+      "default": "Conectado correctamente a Securpost"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "package_count": {
+        "name": "Paquetes pendientes"
+      }
+    },
+    "event": {
+      "mailbox_event": {
+        "name": "Evento de buzón",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "MAILBOX_CLOSED": "Buzón cerrado",
+              "MAILBOX_OPEN": "Buzón abierto",
+              "UNKNOWN": "Desconocido"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "domain": "securpost",
+  "name": "Securpost",
+  "codeowners": [
+    "@NovleeSAS"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/NovleeSAS/securpost-integration-ha",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/NovleeSAS/securpost-integration-ha/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

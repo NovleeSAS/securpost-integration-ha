@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "pick_implementation": {
+        "title": "Choisir la méthode d'authentification"
+      },
+      "reauth_confirm": {
+        "title": "Reconnecter Securpost",
+        "description": "Votre autorisation Securpost a expiré. Reconnectez-vous pour rétablir la connexion."
+      }
+    },
+    "abort": {
+      "already_configured": "Le compte est déjà configuré",
+      "reauth_successful": "Securpost reconnecté avec succès",
+      "already_in_progress": "Une configuration est déjà en cours",
+      "missing_configuration": "Les identifiants d'application doivent être configurés en premier",
+      "oauth_error": "Données de jeton invalides",
+      "oauth_failed": "Erreur lors de l'obtention du jeton d'accès",
+      "oauth_timeout": "Délai dépassé lors de la résolution du jeton OAuth",
+      "oauth_unauthorized": "Erreur d'autorisation OAuth lors de l'obtention du jeton",
+      "user_rejected_authorize": "L'autorisation a été refusée"
+    },
+    "create_entry": {
+      "default": "Connecté à Securpost avec succès"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "package_count": {
+        "name": "Réceptions en attente"
+      }
+    },
+    "event": {
+      "mailbox_event": {
+        "name": "Événement boîte aux lettres",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "MAILBOX_CLOSED": "Boîte aux lettres fermée",
+              "MAILBOX_OPEN": "Boîte aux lettres ouverte",
+              "UNKNOWN": "Inconnu"
+            }
+          }
+        }
+      }
+    }
+  }
+}

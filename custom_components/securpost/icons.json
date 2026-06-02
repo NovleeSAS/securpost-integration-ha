@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "event": {
+      "mailbox_event": {
+        "default": "mdi:mailbox-up"
+      }
+    }
+  }
+}

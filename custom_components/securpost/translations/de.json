@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "pick_implementation": {
+        "title": "Authentifizierungsmethode wählen"
+      },
+      "reauth_confirm": {
+        "title": "Securpost erneut verbinden",
+        "description": "Ihre Securpost-Autorisierung ist abgelaufen. Melden Sie sich erneut an, um die Verbindung wiederherzustellen."
+      }
+    },
+    "abort": {
+      "already_configured": "Das Konto ist bereits konfiguriert",
+      "reauth_successful": "Securpost erfolgreich neu verbunden",
+      "already_in_progress": "Eine Konfiguration ist bereits im Gange",
+      "missing_configuration": "Die Anwendungsanmeldedaten müssen zuerst eingerichtet werden",
+      "oauth_error": "Ungültige Token-Daten erhalten",
+      "oauth_failed": "Fehler beim Abrufen des Zugriffstokens",
+      "oauth_timeout": "Zeitüberschreitung bei der OAuth-Token-Auflösung",
+      "oauth_unauthorized": "OAuth-Autorisierungsfehler beim Abrufen des Tokens",
+      "user_rejected_authorize": "Die Autorisierung wurde abgelehnt"
+    },
+    "create_entry": {
+      "default": "Erfolgreich mit Securpost verbunden"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "package_count": {
+        "name": "Wartende Sendungen"
+      }
+    },
+    "event": {
+      "mailbox_event": {
+        "name": "Briefkasten-Ereignis",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "MAILBOX_CLOSED": "Briefkasten geschlossen",
+              "MAILBOX_OPEN": "Briefkasten offen",
+              "UNKNOWN": "Unbekannt"
+            }
+          }
+        }
+      }
+    }
+  }
+}

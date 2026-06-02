@@ -1,0 +1,8 @@
+{
+  "name": "Securpost",
+  "homeassistant": "2026.5.2",
+  "hacs": "2.0.5",
+  "render_readme": true,
+  "zip_release": false,
+  "country": ["AT", "BE", "CH", "DE", "ES", "FR", "IT", "LU", "PT"]
+}

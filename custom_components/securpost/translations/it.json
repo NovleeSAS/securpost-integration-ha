@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "pick_implementation": {
+        "title": "Scegli il metodo di autenticazione"
+      },
+      "reauth_confirm": {
+        "title": "Riconnetti Securpost",
+        "description": "L'autorizzazione Securpost è scaduta. Accedi di nuovo per riconnetterti."
+      }
+    },
+    "abort": {
+      "already_configured": "Account già configurato",
+      "reauth_successful": "Securpost riconnesso con successo",
+      "already_in_progress": "Configurazione già in corso",
+      "missing_configuration": "Le credenziali dell'applicazione devono essere configurate prima",
+      "oauth_error": "Dati token non validi",
+      "oauth_failed": "Errore durante l'ottenimento del token di accesso",
+      "oauth_timeout": "Timeout nella risoluzione del token OAuth",
+      "oauth_unauthorized": "Errore di autorizzazione OAuth durante l'ottenimento del token",
+      "user_rejected_authorize": "L'autorizzazione è stata rifiutata"
+    },
+    "create_entry": {
+      "default": "Connesso a Securpost con successo"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "package_count": {
+        "name": "Consegne in attesa"
+      }
+    },
+    "event": {
+      "mailbox_event": {
+        "name": "Evento cassetta postale",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "MAILBOX_CLOSED": "Cassetta postale chiusa",
+              "MAILBOX_OPEN": "Cassetta postale aperta",
+              "UNKNOWN": "Sconosciuto"
+            }
+          }
+        }
+      }
+    }
+  }
+}
