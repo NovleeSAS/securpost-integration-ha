@@ -22,7 +22,8 @@ jobs:
         uses: hacs/action@main
         with:
           category: integration
-          # Drop once the `securpost` domain is accepted into home-assistant/brands.
+          # Permanent: home-assistant/brands no longer accepts custom-integration
+          # icons (2026.3). Brands ship from custom_components/securpost/brand/.
           ignore: brands
 
   hassfest:
