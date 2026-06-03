@@ -7,7 +7,7 @@ from typing import Final
 
 DOMAIN: Final = "securpost"
 
-API_BASE_URL: Final = os.getenv("SECURPOST_API_BASE_URL", "https://api.securpost.com")
+API_BASE_URL: Final = os.getenv("SECURPOST_API_BASE_URL", "https://api.securpost.app")
 # Authorize URL is opened in the user's browser, not from inside HA.
 # When HA runs in docker against a host-side API, API_BASE_URL points at
 # host.docker.internal (resolvable in the container) but the browser needs
