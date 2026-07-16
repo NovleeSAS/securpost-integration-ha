@@ -11,11 +11,11 @@ from homeassistant.components.sensor import (
 )
 
 from .api.models import DeviceContent
-from .entity import SecurpostDeviceEntity
+from .entity import SecurpostDeviceEntity, async_add_entities_for_new_devices
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
-    from homeassistant.helpers.entity_platform import AddEntitiesCallback
+    from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
     from . import SecurpostConfigEntry
     from .api.models import MailboxEvent
@@ -25,17 +25,17 @@ if TYPE_CHECKING:
 async def async_setup_entry(
     hass: HomeAssistant,  # noqa: ARG001
     entry: SecurpostConfigEntry,
-    async_add_entities: AddEntitiesCallback,
+    async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up Securpost sensors from a config entry."""
+    """Set up Securpost sensors, adding entities as devices appear."""
     coordinator = entry.runtime_data
-    async_add_entities(
-        sensor
-        for device_id in coordinator.data.devices
-        for sensor in (
+    async_add_entities_for_new_devices(
+        entry,
+        async_add_entities,
+        lambda device_id: (
             PackageCountSensor(coordinator, device_id),
             MailboxContentSensor(coordinator, device_id),
-        )
+        ),
     )
 
 

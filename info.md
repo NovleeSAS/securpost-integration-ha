@@ -12,3 +12,5 @@ Per mailbox:
 - A `sensor` for the number of deliveries waiting to be picked up
 
 Account linking is OAuth 2.1 + PKCE — no client secret on your HA instance.
+No mailbox paired yet? Connect anyway; entities appear automatically once you
+pair one.

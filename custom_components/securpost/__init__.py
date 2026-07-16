@@ -18,6 +18,7 @@ from .coordinator import SecurpostDataCoordinator
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
+    from homeassistant.helpers.device_registry import DeviceEntry
     from homeassistant.helpers.typing import ConfigType
 
 PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.EVENT]
@@ -74,6 +75,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: SecurpostConfigEntry) ->
         await client.aclose()
         raise
     return True
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant,  # noqa: ARG001
+    entry: SecurpostConfigEntry,
+    device_entry: DeviceEntry,
+) -> bool:
+    """Let the user delete a HA device once the API no longer reports the mailbox."""
+    return not any(
+        domain == DOMAIN and device_id in entry.runtime_data.data.devices
+        for domain, device_id in device_entry.identifiers
+    )
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: SecurpostConfigEntry) -> bool:

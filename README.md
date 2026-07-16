@@ -33,7 +33,9 @@ Fastest way:
 3. [![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=securpost),
    or go to **Settings → Devices & Services → Add Integration** and search for
    Securpost.
-4. Sign in to Securpost and grant access. Your mailboxes are added on their own.
+4. Sign in to Securpost and grant access. Your mailboxes are added on their
+   own — you can connect before pairing any mailbox; its entities appear
+   automatically once it is paired.
 
 If the badges don't work, add the repo by hand: in HACS open
 **Integrations → ⋮ → Custom repositories**, paste
