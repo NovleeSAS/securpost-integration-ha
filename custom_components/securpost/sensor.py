@@ -21,6 +21,8 @@ if TYPE_CHECKING:
     from .api.models import MailboxEvent
     from .coordinator import SecurpostDataCoordinator
 
+CONTENT_OPTIONS = [content.value.lower() for content in DeviceContent]
+
 
 async def async_setup_entry(
     hass: HomeAssistant,  # noqa: ARG001
@@ -70,7 +72,7 @@ class MailboxContentSensor(  # pyright: ignore[reportIncompatibleVariableOverrid
 
     _attr_translation_key = "mailbox_content"
     _attr_device_class = SensorDeviceClass.ENUM
-    _attr_options = [content.value.lower() for content in DeviceContent]
+    _attr_options = CONTENT_OPTIONS
     _attr_icon = "mdi:package-variant"
 
     def __init__(self, coordinator: SecurpostDataCoordinator, device_id: str) -> None:

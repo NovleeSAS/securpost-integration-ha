@@ -4,7 +4,10 @@ name: Validate
 # https://www.hacs.xyz/docs/publish/action/. Hence its home under bundle/.
 
 on:
+  # Branch-filtered so a release's tag push doesn't re-validate the identical
+  # tree the preceding commit push already covered.
   push:
+    branches: [main]
   pull_request:
   schedule:
     - cron: "0 0 * * *"
@@ -17,7 +20,7 @@ jobs:
   hacs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: HACS validation
         uses: hacs/action@main
         with:
@@ -29,5 +32,5 @@ jobs:
   hassfest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: home-assistant/actions/hassfest@master

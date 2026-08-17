@@ -23,7 +23,7 @@ interval the backend reports.
 
 ## Install
 
-You need Home Assistant 2026.5.2 or later and [HACS](https://hacs.xyz).
+You need Home Assistant 2026.5.4 or later and [HACS](https://hacs.xyz).
 
 Fastest way:
 
@@ -46,9 +46,10 @@ If the badges don't work, add the repo by hand: in HACS open
 ## Event attributes
 
 `event.<name>_mailbox_event` mirrors the API. Its state (`event_type`) is the
-mailbox state, and each event carries these attributes:
+mailbox state lowercased, and each event carries these attributes:
 
-- `event_type`: `MAILBOX_CLOSED`, `MAILBOX_OPEN` or `UNKNOWN`
+- `event_type`: `mailbox_closed`, `mailbox_open` or `unknown`
+- `device_state`: `MAILBOX_CLOSED`, `MAILBOX_OPEN` or `UNKNOWN`
 - `trigger`: `DETECTION` or `DEVICE_INIT`
 - `device_content`: `LETTER`, `PARCEL`, `EMPTY`, `UNKNOWN` or `null`
 - `id` and `created_at`: the event's id and timestamp
@@ -64,7 +65,7 @@ trigger:
   - platform: state
     entity_id: event.front_door_mailbox_event
 condition:
-  - "{{ trigger.to_state.attributes.event_type == 'MAILBOX_CLOSED' }}"
+  - "{{ trigger.to_state.attributes.event_type == 'mailbox_closed' }}"
   - "{{ trigger.to_state.attributes.device_content == 'LETTER' }}"
 action:
   - service: notify.mobile_app

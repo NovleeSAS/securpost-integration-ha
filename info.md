@@ -7,8 +7,9 @@ This integration brings that signal into Home Assistant.
 Per mailbox:
 
 - An `event` entity that re-fires each mailbox event; its `event_type` is the
-  device state (`MAILBOX_CLOSED`, `MAILBOX_OPEN`, `UNKNOWN`), with the `trigger`
-  and `device_content` carried as attributes
+  device state lowercased (`mailbox_closed`, `mailbox_open`, `unknown`). The
+  raw API values ride on `device_state`, `trigger`, and `device_content`
+- A `sensor` for what was last detected in the mailbox
 - A `sensor` for the number of deliveries waiting to be picked up
 
 Account linking is OAuth 2.1 + PKCE — no client secret on your HA instance.
