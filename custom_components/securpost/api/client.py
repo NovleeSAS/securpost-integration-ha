@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any, Protocol, final
 
 import aiohttp
 import httpx
+from homeassistant.exceptions import OAuth2TokenRequestReauthError
 
 from custom_components.securpost.const import API_BASE_URL
 
@@ -92,6 +93,9 @@ class SecurpostApiClient:
     async def _get(self, path: str) -> Any:  # noqa: ANN401  # decoded JSON is untyped
         try:
             await self._oauth.async_ensure_token_valid()
+        except OAuth2TokenRequestReauthError as err:
+            msg = "Refresh token rejected"
+            raise SecurpostAuthError(msg) from err
         except aiohttp.ClientError as err:
             msg = f"OAuth token refresh failed: {err}"
             raise SecurpostApiError(msg) from err

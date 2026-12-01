@@ -13,6 +13,7 @@ from .const import DOMAIN
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
 
+    from homeassistant.helpers.device_registry import ChildDeviceInfo
     from homeassistant.helpers.entity import Entity
     from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -40,7 +41,7 @@ class SecurpostDeviceEntity(CoordinatorEntity["SecurpostDataCoordinator"]):
         super().__init__(coordinator)
         self._device_id: str = device_id
         device = coordinator.data.devices[device_id]
-        self._attr_device_info: DeviceInfo | None = DeviceInfo(
+        self._attr_device_info: DeviceInfo | ChildDeviceInfo | None = DeviceInfo(
             identifiers={(DOMAIN, device_id)},
             name=device.name,
             manufacturer="Securpost",

@@ -25,9 +25,6 @@ jobs:
         uses: hacs/action@main
         with:
           category: integration
-          # Permanent: home-assistant/brands no longer accepts custom-integration
-          # icons (2026.3). Brands ship from custom_components/securpost/brand/.
-          ignore: brands
 
   hassfest:
     runs-on: ubuntu-latest
