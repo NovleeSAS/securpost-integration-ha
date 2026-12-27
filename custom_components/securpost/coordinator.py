@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING, final, override
 
 from homeassistant.exceptions import ConfigEntryAuthFailed
@@ -21,6 +21,8 @@ if TYPE_CHECKING:
     from .api.models import Config, Device, MailboxEvent
 
 _LOGGER = logging.getLogger(__name__)
+
+_BEFORE_ANY_EVENT = datetime.min.replace(tzinfo=UTC)
 
 
 @dataclass(slots=True)
@@ -50,11 +52,9 @@ class SecurpostDataCoordinator(DataUpdateCoordinator[SecurpostCoordinatorData]):
             update_interval=timedelta(seconds=capabilities.poll_interval_seconds),
         )
         self.client: SecurpostApi = client
-        # Per-device "last seen" event id. On each poll, a device whose `lastEvent.id`
-        # differs from what we recorded has produced a new event since the previous cycle.
         # Devices appearing for the first time are recorded silently — HA-restart must
         # not replay stale events with "now" timestamps.
-        self._last_event_ids: dict[str, str] = {}
+        self._last_event_dates: dict[str, datetime] = {}
 
     @override
     async def _async_update_data(self) -> SecurpostCoordinatorData:
@@ -72,17 +72,20 @@ class SecurpostDataCoordinator(DataUpdateCoordinator[SecurpostCoordinatorData]):
         for device in devices:
             devices_by_id[device.id] = device
             if device.last_event is None:
+                _ = self._last_event_dates.setdefault(device.id, _BEFORE_ANY_EVENT)
                 continue
-            prev_event_id = self._last_event_ids.get(device.id)
-            self._last_event_ids[device.id] = device.last_event.id
-            if prev_event_id is not None and prev_event_id != device.last_event.id:
+            created_at = device.last_event.created_at
+            # Deleting the latest history entry makes `lastEvent` go back to an older one, so
+            # only a later date means a new event.
+            if created_at > self._last_event_dates.setdefault(device.id, created_at):
+                self._last_event_dates[device.id] = created_at
                 new_events[device.id] = device.last_event
 
-        # Drop ids of devices that disappeared from the snapshot. Without this an
+        # Drop dates of devices that disappeared from the snapshot. Without this an
         # unpaired-then-repaired mailbox would skip its cold-start replay guard.
-        self._last_event_ids = {
-            device_id: event_id
-            for device_id, event_id in self._last_event_ids.items()
+        self._last_event_dates = {
+            device_id: created_at
+            for device_id, created_at in self._last_event_dates.items()
             if device_id in devices_by_id
         }
 
